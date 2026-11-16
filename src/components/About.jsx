@@ -1,193 +1,195 @@
 import { motion } from 'framer-motion';
-import { siteInfo, cvUrl, profileImg } from '../data/site.js';
+import { siteInfo, cvUrl, profileImg, getAge } from '../data/site.js';
 import education from '../data/education.js';
-import { GithubIcon, LinkedinIcon, DownloadIcon, MapPinIcon } from './icons.jsx';
+import projectsData from '../data/projects.js';
+import certificatesData from '../data/certificates.js';
+import { GithubIcon, LinkedinIcon, DownloadIcon, MapPinIcon, CalendarIcon, EmailIcon } from './icons.jsx';
+import SectionHeading from './SectionHeading.jsx';
 
-const fadeUp = (i = 0) => ({
-  initial: { opacity: 0, y: 40 },
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, delay: i * 0.12, ease: 'easeOut' },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
 });
-
-const personalInfo = [
-  { label: 'Location', value: 'Karawang, West Java, Indonesia' },
-  { label: 'Email', value: siteInfo.email },
-  { label: 'Focus', value: 'Frontend & UI Development' },
-];
 
 const interests = [
   'Website Development',
   'Frontend Development',
+  'Backend Development',
+  'Flutter Mobile UI',
   'UI Development',
-  'Flutter UI Development',
+  'Database Design',
 ];
 
 function About() {
+  const age = getAge();
+
+  const personalInfo = [
+    { label: 'Domicile', value: siteInfo.domicile },
+    { label: 'Place of Birth', value: siteInfo.birthPlace },
+    { label: 'Date of Birth', value: siteInfo.birthDate },
+    { label: 'Age', value: `${age} years old` },
+    { label: 'Education', value: 'D4 Teknologi Rekayasa Perangkat Lunak' },
+    { label: 'Campus', value: 'Politeknik IDN Bogor' },
+  ];
+
+  const stats = [
+    { value: `${projectsData.length}`, label: 'Projects' },
+    { value: `${certificatesData.length}`, label: 'Certificates' },
+    { value: `${age}`, label: 'Years Old' },
+  ];
+
   return (
-    <section id="about" className="relative py-20 md:py-32 overflow-hidden">
-      <div className="absolute top-1/3 left-0 w-72 h-72 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/3 right-0 w-72 h-72 bg-accent/10 rounded-full blur-[100px] pointer-events-none" />
+    <section id="about" className="section-shell">
+      <div className="pointer-events-none absolute left-0 top-1/3 h-72 w-72 rounded-full bg-primary/10 blur-[110px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-1/3 right-0 h-72 w-72 rounded-full bg-accent/10 blur-[110px]" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div {...fadeUp(0)} className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-text-secondary text-xs md:text-sm font-medium mb-4">
-            About Me
-          </span>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl text-white mt-3">
-            Get to Know{' '}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Me
-            </span>
-          </h2>
-        </motion.div>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="About Me"
+          title="Get to Know"
+          highlight="Me"
+          description="A software engineering student who enjoys turning ideas into clean, responsive, and usable digital products."
+        />
 
-        <div className="grid lg:grid-cols-[380px_1fr] gap-8 lg:gap-12 items-stretch">
+        <div className="grid items-start gap-6 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[390px_minmax(0,1fr)]">
           {/* Profile card */}
-          <motion.div {...fadeUp(1)} className="group relative order-2 lg:order-1">
-            <div className="absolute -inset-1 bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 rounded-2xl blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-500" />
-            <div className="relative h-full bg-[#10162E]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 flex flex-col items-center text-center">
-              <div className="relative mb-6">
-                <div className="absolute -inset-2 rounded-[2rem] bg-gradient-to-br from-primary/30 to-accent/30 opacity-60 blur-md" />
-                <div className="relative w-32 h-32 rounded-[1.7rem] overflow-hidden border-2 border-white/10 shadow-lg">
-                  <img src={profileImg} alt={siteInfo.name} className="w-full h-full object-cover" />
+          <motion.aside {...fadeUp(0.05)} className="group relative lg:sticky lg:top-28">
+            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-70" aria-hidden="true" />
+            <div className="glass-card relative overflow-hidden p-5 sm:p-6">
+              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-primary/60 via-white/10 to-accent/50 p-[1.5px]">
+                <div className="overflow-hidden rounded-[calc(1rem-1px)]">
+                  <div className="aspect-[3/4] w-full overflow-hidden">
+                    <img
+                      src={profileImg}
+                      alt={`Portrait of ${siteInfo.name}`}
+                      width={960}
+                      height={1280}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <h3 className="font-heading font-bold text-xl text-white">{siteInfo.name}</h3>
-              <p className="text-primary text-sm font-medium mt-1">{siteInfo.role}</p>
-
-              <div className="flex items-center justify-center gap-1.5 text-text-secondary text-xs mt-3">
-                <MapPinIcon className="w-3.5 h-3.5" />
-                {siteInfo.location}
+              <div className="mt-5 text-center">
+                <h3 className="font-heading text-xl font-bold text-white">{siteInfo.name}</h3>
+                <p className="mt-1 text-sm font-medium text-primary">{siteInfo.role}</p>
+                <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-text-secondary">
+                  <MapPinIcon className="h-3.5 w-3.5" />
+                  {siteInfo.location}
+                </p>
               </div>
 
-              <div className="flex items-center gap-3 mt-6">
-                <a
-                  href={siteInfo.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-text-secondary hover:text-white hover:bg-primary/20 hover:border-primary/30 transition-all duration-300"
-                  title="GitHub"
-                >
+              <div className="mt-5 grid grid-cols-3 gap-2">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-2 py-3 text-center">
+                    <div className="font-heading text-lg font-bold text-white">{stat.value}</div>
+                    <div className="mt-0.5 text-[10px] uppercase tracking-wider text-text-secondary/60">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 flex items-center justify-center gap-2.5">
+                <a href={siteInfo.github} target="_blank" rel="noopener noreferrer" className="icon-button" aria-label="GitHub profile">
                   <GithubIcon />
                 </a>
-                <a
-                  href={siteInfo.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-text-secondary hover:text-white hover:bg-primary/20 hover:border-primary/30 transition-all duration-300"
-                  title="LinkedIn"
-                >
+                <a href={siteInfo.linkedin} target="_blank" rel="noopener noreferrer" className="icon-button" aria-label="LinkedIn profile">
                   <LinkedinIcon />
+                </a>
+                <a href={siteInfo.emailMailto} className="icon-button" aria-label="Send an email">
+                  <EmailIcon />
                 </a>
               </div>
 
-              <a
-                href={cvUrl}
-                download
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold text-sm hover:shadow-[0_0_30px_rgba(79,124,255,0.4)] hover:-translate-y-0.5 transition-all duration-300 mt-6"
-              >
-                <DownloadIcon className="w-4 h-4" />
+              <a href={cvUrl} download className="btn-primary mt-5 w-full">
+                <DownloadIcon className="h-4 w-4" />
                 Download Resume
               </a>
             </div>
-          </motion.div>
+          </motion.aside>
 
           {/* Details */}
-          <motion.div {...fadeUp(2)} className="order-1 lg:order-2">
-            <div className="h-full bg-[#10162E]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-6 md:p-10">
-              <h3 className="font-heading font-bold text-2xl text-white mb-4">
-                Who I Am
-              </h3>
-              <p className="text-text-secondary leading-relaxed mb-4">
-                I&apos;m currently a third-semester student at{' '}
-                <span className="text-white font-medium">Politeknik IDN Bogor</span>, studying D4
-                Teknologi Rekayasa Perangkat Lunak (TRPL). Before that, I completed a Rekayasa
-                Perangkat Lunak (RPL) program at SMK IT Assalam Karawang.
-              </p>
-              <p className="text-text-secondary leading-relaxed mb-4">
-                My focus is website development, particularly frontend development and UI. I build
-                interfaces with HTML, CSS, JavaScript, React, and Tailwind CSS, and work with PHP,
-                Laravel, and MySQL on the application and data side. I also build mobile UI with
-                Flutter.
-              </p>
-              <p className="text-text-secondary leading-relaxed mb-8">
-                Most of my hands-on experience comes from building website and application projects:
-                responsive interfaces, CRUD features, and database-driven applications. My
-                internships in legal administration and in general affairs also taught me how to keep
-                documents and files organised, and I carry that same habit into how I structure a
-                project.
-              </p>
-
-              {/* Education */}
-              <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-5 mb-6">
-                <h4 className="font-heading font-bold text-lg text-white mb-4">
-                  Education
-                </h4>
-                <div className="space-y-4">
-                  {education.map((item) => (
-                    <div key={item.id} className="flex items-start gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
-                        </svg>
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="text-white font-semibold text-sm leading-snug">
-                            {item.school}
-                          </div>
-                          <span className="text-primary text-xs font-medium whitespace-nowrap shrink-0 mt-0.5">
-                            {item.period}
-                          </span>
-                        </div>
-                        {item.degree && (
-                          <div className="text-text-secondary text-sm mt-0.5">
-                            {item.degree}
-                          </div>
-                        )}
-                        {item.note && (
-                          <div className="text-text-secondary/70 text-xs mt-0.5">
-                            {item.note}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  ))}
-                </div>
+          <div className="space-y-6">
+            <motion.div {...fadeUp(0.1)} className="glass-card p-6 md:p-8">
+              <h3 className="font-heading text-2xl font-bold text-white">Who I Am</h3>
+              <div className="mt-4 space-y-4 text-sm leading-relaxed text-text-secondary md:text-[15px]">
+                <p>
+                  I&apos;m <span className="font-medium text-white">{siteInfo.name}</span>, a student of{' '}
+                  <span className="font-medium text-white">D4 Teknologi Rekayasa Perangkat Lunak</span> at{' '}
+                  <span className="font-medium text-white">Politeknik IDN Bogor</span>. I previously studied
+                  Rekayasa Perangkat Lunak (RPL) at SMK IT Assalam Karawang.
+                </p>
+                <p>
+                  I&apos;m interested in web and mobile application development. I build interfaces with HTML,
+                  CSS, JavaScript, React, and Tailwind CSS, develop application logic and data flows with PHP,
+                  Laravel, and MySQL, and create mobile UI with Flutter.
+                </p>
+                <p>
+                  My hands-on experience comes from academic and personal projects: responsive interfaces,
+                  CRUD features, REST API integration, and database-driven applications. Administrative
+                  internships also trained me to keep documents and files organised — a habit I bring into how
+                  I structure a project.
+                </p>
               </div>
 
-              {/* Interests */}
-              <h4 className="font-heading font-bold text-lg text-white mb-3">
-                Focus &amp; Interests
-              </h4>
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="mt-7 flex flex-wrap gap-2">
                 {interests.map((item) => (
                   <span
                     key={item}
-                    className="px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-medium"
+                    className="rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary-light"
                   >
                     {item}
                   </span>
                 ))}
               </div>
+            </motion.div>
 
-              {/* Quick facts */}
-              <div className="grid sm:grid-cols-3 gap-3">
+            <motion.div {...fadeUp(0.16)} className="glass-card p-6 md:p-8">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
+                  <CalendarIcon className="h-4 w-4" />
+                </span>
+                <h3 className="font-heading text-xl font-bold text-white">Personal Information</h3>
+              </div>
+              <dl className="grid gap-3 sm:grid-cols-2">
                 {personalInfo.map((item) => (
-                  <div key={item.label} className="rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                    <div className="text-[10px] uppercase tracking-widest text-text-secondary/60 mb-1">
-                      {item.label}
-                    </div>
-                    <div className="text-white text-xs font-medium leading-snug break-words">
-                      {item.value}
-                    </div>
+                  <div key={item.label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4">
+                    <dt className="text-[10px] uppercase tracking-[0.2em] text-text-secondary/60">{item.label}</dt>
+                    <dd className="mt-1.5 break-words text-sm font-medium leading-snug text-white">{item.value}</dd>
                   </div>
                 ))}
-              </div>
-            </div>
-          </motion.div>
+              </dl>
+            </motion.div>
+
+            <motion.div {...fadeUp(0.22)} className="glass-card p-6 md:p-8">
+              <h3 className="font-heading text-xl font-bold text-white">Education</h3>
+              <ol className="mt-5 space-y-5">
+                {education.map((item) => (
+                  <li key={item.id} className="relative flex gap-4 pl-1">
+                    <div className="flex flex-col items-center">
+                      <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${item.current ? 'bg-primary shadow-[0_0_12px_rgba(79,124,255,0.9)]' : 'bg-white/25'}`} />
+                      {item.id !== education[education.length - 1].id && (
+                        <span className="mt-1 w-px flex-1 bg-gradient-to-b from-white/15 to-transparent" aria-hidden="true" />
+                      )}
+                    </div>
+                    <div className="min-w-0 flex-1 pb-1">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div className="text-sm font-semibold leading-snug text-white">{item.school}</div>
+                        <span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${item.current ? 'bg-primary/15 text-primary' : 'bg-white/5 text-text-secondary'}`}>
+                          {item.period}
+                        </span>
+                      </div>
+                      {item.degree && <p className="mt-0.5 text-sm text-text-secondary">{item.degree}</p>}
+                      {item.note && <p className="mt-0.5 text-xs text-text-secondary/60">{item.note}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

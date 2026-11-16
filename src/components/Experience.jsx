@@ -1,99 +1,92 @@
 import { motion } from 'framer-motion';
 import experienceData from '../data/experience.js';
 import { BriefcaseIcon, MapPinIcon, CalendarIcon } from './icons.jsx';
+import SectionHeading from './SectionHeading.jsx';
 
-const fadeUp = (i = 0) => ({
-  initial: { opacity: 0, y: 40 },
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.6, delay: i * 0.1, ease: 'easeOut' },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] },
 });
 
-const colors = ['from-primary to-secondary', 'from-secondary to-accent'];
+const accents = ['from-primary to-secondary', 'from-secondary to-accent'];
 
 function Experience() {
   return (
-    <section id="experience" className="relative py-20 md:py-32 overflow-hidden">
-      <div className="absolute top-1/4 left-1/3 w-80 h-80 bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/3 w-80 h-80 bg-accent/10 rounded-full blur-[120px] pointer-events-none" />
+    <section id="experience" className="section-shell">
+      <div className="pointer-events-none absolute left-1/3 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-[120px]" aria-hidden="true" />
+      <div className="pointer-events-none absolute bottom-1/4 right-1/3 h-80 w-80 rounded-full bg-accent/10 blur-[120px]" aria-hidden="true" />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div {...fadeUp(0)} className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-text-secondary text-xs md:text-sm font-medium mb-4">
-            Experience
-          </span>
-          <h2 className="font-heading font-bold text-3xl md:text-5xl text-white mt-3">
-            My{' '}
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Journey
-            </span>
-          </h2>
-        </motion.div>
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Experience"
+          title="My"
+          highlight="Journey"
+          description="Administrative and document-management internships that shaped how I stay organised and accurate."
+        />
 
-        <div className="grid gap-6 md:gap-8 lg:grid-cols-2">
-          {experienceData.map((exp, i) => (
-            <motion.div
-              key={exp.id}
-              {...fadeUp(i + 1)}
-              className="group relative"
-            >
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/20 via-secondary/20 to-accent/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="relative h-full flex flex-col bg-[#10162E]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-6 md:p-7">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${colors[i % 2]} flex items-center justify-center text-white shadow-lg shrink-0`}>
-                    <BriefcaseIcon className="w-5 h-5" />
+        <div className="grid gap-6 md:gap-7 lg:grid-cols-2">
+          {experienceData.map((exp, index) => (
+            <motion.article key={exp.id} {...fadeUp(index * 0.08)} className="group relative h-full">
+              <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-primary/25 via-secondary/20 to-accent/25 opacity-0 blur transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+              <div className="glass-card relative flex h-full flex-col overflow-hidden p-6 md:p-7">
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accents[index % accents.length]} opacity-70`}
+                />
+                <div className="mb-5 flex items-start gap-3">
+                  <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accents[index % accents.length]} text-white shadow-lg`}>
+                    <BriefcaseIcon className="h-5 w-5" />
                   </div>
-                  <span className="text-[10px] font-bold tracking-[0.25em] text-text-secondary/60 shrink-0">
-                    EXPERIENCE 0{i + 1}
-                  </span>
-                  <div className="flex-1 flex items-center">
-                    <span className="h-px flex-1 bg-gradient-to-r from-primary/40 via-white/10 to-transparent" />
-                    <span className="-ml-px w-1.5 h-1.5 rounded-full bg-primary/60" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[10px] font-bold tracking-[0.22em] text-text-secondary/50">
+                        EXPERIENCE 0{index + 1}
+                      </span>
+                      {exp.current && (
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold text-emerald-300">
+                          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                          Present
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="mt-2 font-heading text-lg font-bold leading-snug text-white md:text-xl">
+                      {exp.role}
+                    </h3>
+                    <p className="mt-0.5 text-sm font-medium text-primary">{exp.company}</p>
+                    {exp.division && (
+                      <p className="mt-0.5 text-xs leading-relaxed text-text-secondary/70">{exp.division}</p>
+                    )}
                   </div>
-                  {exp.current && (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-semibold shrink-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                      Present
-                    </span>
-                  )}
                 </div>
 
-                <h3 className="font-heading font-bold text-lg md:text-xl text-white">
-                  {exp.role}
-                </h3>
-                <p className="text-primary text-sm font-medium mt-0.5">
-                  {exp.company}
-                </p>
-                {exp.division && (
-                  <p className="text-text-secondary/70 text-xs mt-0.5">{exp.division}</p>
-                )}
-
-                <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-text-secondary/80 text-xs">
+                <div className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-text-secondary/80">
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarIcon className="w-3.5 h-3.5" />
+                    <CalendarIcon className="h-3.5 w-3.5" />
                     {exp.period}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPinIcon className="w-3.5 h-3.5" />
+                    <MapPinIcon className="h-3.5 w-3.5" />
                     {exp.location}
                   </span>
                 </div>
 
-                <ul className="mt-4 space-y-2 flex-grow">
-                  {exp.description.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-text-secondary text-sm leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary/60 mt-1.5 shrink-0" />
-                      {item}
+                <ul className="flex-grow space-y-2.5">
+                  {exp.description.map((item, itemIndex) => (
+                    <li key={itemIndex} className="flex items-start gap-2.5 text-sm leading-relaxed text-text-secondary">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-primary to-accent" aria-hidden="true" />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
                 {exp.technologies && exp.technologies.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-4">
+                  <div className="mt-5 flex flex-wrap gap-2 border-t border-white/[0.06] pt-4">
                     {exp.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-text-secondary text-[11px] font-medium"
+                        className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-text-secondary"
                       >
                         {tech}
                       </span>
@@ -101,7 +94,7 @@ function Experience() {
                   </div>
                 )}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

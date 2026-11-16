@@ -22,12 +22,14 @@ const skills = [
     name: 'Tailwind CSS',
     icon: 'tailwindcss.svg',
     category: 'Frontend',
+    level: 65,
   },
   {
     id: 5,
     name: 'React',
     icon: 'react.svg',
     category: 'Frontend',
+    level: 65,
   },
   {
     id: 6,
@@ -40,18 +42,21 @@ const skills = [
     name: 'Laravel',
     icon: 'laravel.svg',
     category: 'Backend',
+    level: 80,
   },
   {
     id: 8,
     name: 'MySQL',
     icon: 'mysql.svg',
     category: 'Backend',
+    level: 85,
   },
   {
     id: 9,
     name: 'Flutter',
     icon: 'flutter.svg',
     category: 'Mobile',
+    level: 75,
   },
   {
     id: 17,
@@ -86,13 +91,13 @@ const skills = [
   {
     id: 14,
     name: 'Microsoft Word',
-    icon: 'word.svg',
+    icon: 'microsoft-word.svg',
     category: 'Tools',
   },
   {
     id: 15,
     name: 'Microsoft Excel',
-    icon: 'excel.svg',
+    icon: 'microsoft-excel.svg',
     category: 'Tools',
   },
   {

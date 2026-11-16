@@ -1,9 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 
 :root {
   --bg-primary: #060B1F;
@@ -15,6 +12,8 @@
   --accent-light: #C084FC;
   --text-primary: #FFFFFF;
   --text-secondary: #BFC8E8;
+  --nav-height: 72px;
+  color-scheme: dark;
 }
 
 * {
@@ -25,7 +24,9 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 16px);
   overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -33,10 +34,13 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: clip;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 section[id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 0;
 }
 
 body::before {
@@ -57,10 +61,17 @@ body::before {
 #root {
   position: relative;
   z-index: 1;
+  isolation: isolate;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -68,17 +79,97 @@ body::before {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--bg-card);
-  border-radius: 3px;
+  background: #232c4d;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--secondary);
 }
 
-::selection {
-  background: var(--primary);
-  color: white;
+:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer base {
+  img {
+    max-width: 100%;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply relative overflow-hidden py-20 md:py-28;
+  }
+
+  .glass-card {
+    @apply bg-[#10162E]/80 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .glass-panel {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-text-secondary text-xs md:text-sm font-medium;
+  }
+
+  .section-title {
+    @apply font-heading font-bold text-3xl md:text-5xl text-white tracking-tight;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold text-sm transition-all duration-300 hover:shadow-[0_0_35px_rgba(79,124,255,0.45)] hover:-translate-y-0.5;
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/15 bg-white/[0.03] text-white font-semibold text-sm transition-all duration-300 hover:bg-white/[0.07] hover:border-primary/50 hover:-translate-y-0.5;
+  }
+
+  .icon-button {
+    @apply w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-text-secondary transition-all duration-300 hover:text-white hover:bg-primary/20 hover:border-primary/40 hover:-translate-y-0.5;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes spin-slow {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 @keyframes spin-reverse {
@@ -87,41 +178,183 @@ body::before {
   }
 }
 
-.hero-orbit {
-  --photo-size: 168px;
-  --orbit-r: 118px;
-  --chip: 38px;
-  --orbit-box: calc(var(--orbit-r) * 2 + var(--chip) + 8px);
-}
-
-@media (min-width: 480px) {
-  .hero-orbit {
-    --photo-size: 230px;
-    --orbit-r: 152px;
-    --chip: 42px;
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
   }
 }
 
-@media (min-width: 768px) {
-  .hero-orbit {
-    --photo-size: 300px;
-    --orbit-r: 196px;
-    --chip: 46px;
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(3deg);
   }
 }
 
-@media (min-width: 1024px) {
-  .hero-orbit {
-    --photo-size: 340px;
-    --orbit-r: 220px;
-    --chip: 48px;
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(-1.2deg);
   }
 }
 
-@media (min-width: 1280px) {
-  .hero-orbit {
-    --photo-size: 390px;
-    --orbit-r: 252px;
-    --chip: 50px;
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.12);
+    opacity: 0.8;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0.1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ring-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 9s ease-in-out infinite;
+}
+
+.animate-portrait-float {
+  animation: portrait-float 7s ease-in-out infinite;
+}
+
+/* Feather the portrait edges so the photo melts into the hero background.
+   Two intersecting linear gradients keep the face fully opaque while the
+   top, sides and lower torso dissolve into the backdrop. */
+.portrait-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 8%, #000 76%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.animate-aurora {
+  animation: aurora-drift 16s ease-in-out infinite;
+}
+
+.animate-caret {
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+
+.animate-ring-pulse {
+  animation: ring-pulse 7s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-portrait-float {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body::before,
+  nav,
+  footer {
+    display: none !important;
   }
 }
