@@ -130,6 +130,31 @@ const projects = [
     isMobileApp: false,
     featured: false,
   },
+  {
+    id: 7,
+    title: 'Muslim Daily',
+    slug: 'muslim-daily',
+    category: 'Web Application',
+    description:
+      "Muslim Daily is a dark green-themed daily worship web app that brings key Islamic features into one interface. It includes a home dashboard with a real-time WIB clock, Ayat Hari Ini and Doa Hari Ini, a 5-time prayer schedule with countdown and Aladhan API source with offline fallback, a Qur'an reading page with surah search, Juz filter, and 114 surahs, a Kumpulan Doa page with search and category filters, a Digital Tasbih with target count and device storage, and simulated Login/Register authentication based on localStorage.",
+    techStack: ['HTML', 'CSS', 'JavaScript'],
+    images: [
+      'projects/website_daily_muslim/Muslim1.png',
+      'projects/website_daily_muslim/Muslim2.png',
+      'projects/website_daily_muslim/Muslim3.png',
+      'projects/website_daily_muslim/Muslim4.png',
+      "projects/website_daily_muslim/Qur'an.png",
+      'projects/website_daily_muslim/Doa.png',
+      'projects/website_daily_muslim/Dzikir.png',
+      'projects/website_daily_muslim/Login.png',
+      'projects/website_daily_muslim/Register.png',
+      'projects/website_daily_muslim/footer.png',
+    ],
+    github: '',
+    demo: '',
+    isMobileApp: false,
+    featured: false,
+  },
 ];
 
 export default projects;
