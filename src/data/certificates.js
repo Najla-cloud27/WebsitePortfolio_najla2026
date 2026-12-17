@@ -1,10 +1,10 @@
-  const certificates = [
+const certificates = [
   {
     id: 1,
     title: "HTML Essentials",
     issuer: "Cisco Networking Academy",
     date: "",
-    file: "documents/certificates/HTML_Essentials_certificate_najla-trpl2025-idn-ac-id_8397b71f-824c-441e-956d-27a7b03750aa.pdf",
+    file: "documents/certificates/HTML_Essentials_certificate_najla.pdf",
     category: "Frontend"
   },
   {
@@ -12,7 +12,7 @@
     title: "JavaScript Essentials 1",
     issuer: "Cisco Networking Academy",
     date: "",
-    file: "documents/certificates/JavaScript_Essentials_1_certificate_najla-trpl2025-idn-ac-id_c182d5c0-b4a9-4375-a77c-32fcb757eb8b.pdf",
+    file: "documents/certificates/JavaScript_Essentials_1_.pdf",
     category: "Frontend"
   },
   {
@@ -20,7 +20,7 @@
     title: "JavaScript Essentials 2",
     issuer: "Cisco Networking Academy",
     date: "",
-    file: "documents/certificates/JavaScript_Essentials_2_certificate_najla-trpl2025-idn-ac-id_eab00a5d-dddd-4d44-8b25-9492877d47ea.pdf",
+    file: "documents/certificates/JavaScript_Essentials_2.pdf",
     category: "Frontend"
   },
   {
@@ -101,7 +101,7 @@
     title: "Persiapan Karier: Membangun Perjalanan Karier dan Kehidupan",
     issuer: "Skillvul",
     date: "21 October 2026",
-    file: "documents/certificates/Completion Certificate for Persiapan Karir_ Membangun Perjalanan Karir dan Kehidupan.pdf",
+    file: "documents/certificates/Certificate for Persiapan Karir_ Membangun Perjalanan Karir dan Kehidupan.pdf",
     category: "Career"
   },
   {
@@ -109,7 +109,7 @@
     title: "Digital Marketing: Kunci Sukses di Era Digital",
     issuer: "Skillvul",
     date: "",
-    file: "documents/certificates/Completion Certificate for Digital Marketing_ Kunci Sukses di Era Digital.pdf",
+    file: "documents/certificates/Certificate for Digital Marketing_ Kunci Sukses di Era Digital.pdf",
     category: "Career"
   },
   {
@@ -117,7 +117,7 @@
     title: "Kesetaraan Gender: Perspektif & Praktik di Tempat Kerja",
     issuer: "Skillvul",
     date: "",
-    file: "documents/certificates/Completion Certificate for Kesetaraan Gender_ Perspektif & Praktik di Tempat Kerja.pdf",
+    file: "documents/certificates/Certificate for Kesetaraan Gender_ Perspektif & Praktik di Tempat Kerja.pdf",
     category: "Career"
   },
   {
@@ -125,8 +125,48 @@
     title: "Memulai Perjalanan: Mengapa Literasi AI Itu Penting",
     issuer: "Skillvul",
     date: "",
-    file: "documents/certificates/Completion Certificate for Memulai Perjalanan_ Mengapa Literasi AI Itu Penting.pdf",
+    file: "documents/certificates/Certificate for Memulai Perjalanan_ Mengapa Literasi AI Itu Penting.pdf",
     category: "Career"
+  },
+  {
+    id: 17,
+    title: "Belajar Dasar Git untuk Developer",
+    issuer: "Dicoding Indonesia",
+    date: "",
+    file: "documents/certificates/sertifikat_Belajar Dasar Git untuk Developer-1.pdf",
+    category: "Programming"
+  },
+  {
+    id: 18,
+    title: "Belajar Dasar Manajemen Proyek",
+    issuer: "Dicoding Indonesia",
+    date: "",
+    file: "documents/certificates/sertifikat_Belajar Dasar Manajemen Proyek-1.pdf",
+    category: "Career"
+  },
+  {
+    id: 19,
+    title: "Belajar Prinsip Pemrograman SOLID",
+    issuer: "Dicoding Indonesia",
+    date: "",
+    file: "documents/certificates/sertifikat_Belajar Prinsip Pemrograman SOLID-1.pdf",
+    category: "Programming"
+  },
+  {
+    id: 20,
+    title: "Memulai Pemrograman Dengan C",
+    issuer: "Dicoding Indonesia",
+    date: "",
+    file: "documents/certificates/sertifikat_Memulai Pemrograman Dengan C-1.pdf",
+    category: "Programming"
+  },
+  {
+    id: 21,
+    title: "Memulai Pemrograman Dengan Java",
+    issuer: "Dicoding Indonesia",
+    date: "",
+    file: "documents/certificates/sertifikat_Memulai Pemrograman Dengan Java-1.pdf",
+    category: "Programming"
   }
 ];
 
