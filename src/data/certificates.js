@@ -167,6 +167,54 @@ const certificates = [
     date: "",
     file: "documents/certificates/sertifikat_Memulai Pemrograman Dengan Java-1.pdf",
     category: "Programming"
+  },
+  {
+    id: 22,
+    title: "Akselerasi Karier dan Produktivitas dengan Gemini",
+    issuer: "Dicoding Indonesia",
+    date: "26 Desember 2026",
+    file: "documents/certificates/sertifikat_Akselerasi Karier & Produktivitas dengan Gemini-1.pdf",
+    category: "Career",
+    validUntil: "26 Desember 2029",
+    verificationId: "JLX1KVK3GP72",
+    verificationUrl: "https://www.dicoding.com/certificates/JLX1KVK3GP72"
+  },
+  {
+    id: 23,
+    title: "Spec-Driven Development dengan Kiro",
+    issuer: "Dicoding Indonesia",
+    date: "23 Desember 2026",
+    file: "documents/certificates/sertifikat_Spec-Driven_Development dengan kiro-1.pdf",
+    category: "Programming",
+    validUntil: "23 Desember 2029",
+    verificationId: "NVP7WNQ34ZR0",
+    verificationUrl: "https://www.dicoding.com/certificates/NVP7WNQ34ZR0"
+  },
+  {
+    id: 24,
+    title: "Pelatihan MS. Office (Excel & Word)",
+    issuer: "SMK IT Assalam Karawang",
+    date: "2 Mei 2025",
+    file: "documents/certificates/sertifikat_pelatihan_excel&word_smk.pdf",
+    category: "Career",
+    period: "22–30 April 2025",
+    certificateNumber: "22024740074946052011"
+  },
+  {
+    id: 25,
+    title: "Ngoding Asik di Bulan Ramadhan: Kupas Tuntas VS Code untuk Programmer Pemula!",
+    issuer: "Trainer Bootcamp (Nu'man Nasyar MZ)",
+    date: "24–27 Maret 2025",
+    file: "documents/certificates/sertifikat_bootcamp_coding2025.pdf",
+    category: "Programming"
+  },
+  {
+    id: 26,
+    title: "Deep Dive into VSCode for Aspiring Developers (Challenge Cleared)",
+    issuer: "Mentor Bootcamp (Nu'man Nasyar MZ)",
+    date: "24–27 Maret 2025",
+    file: "documents/certificates/sertifikat_tugasBootacmp_coding.pdf",
+    category: "Programming"
   }
 ];
 
