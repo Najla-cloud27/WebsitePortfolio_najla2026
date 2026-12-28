@@ -215,6 +215,17 @@ const certificates = [
     date: "24–27 Maret 2025",
     file: "documents/certificates/sertifikat_tugasBootacmp_coding.pdf",
     category: "Programming"
+  },
+  {
+    id: 27,
+    title: "Memulai Pemrograman dengan Dart",
+    issuer: "Dicoding Indonesia",
+    date: "26 Desember 2026",
+    file: "documents/certificates/sertifikat_Memulai Pemrograman dengan Dart-1.pdf",
+    category: "Programming",
+    validUntil: "26 Desember 2029",
+    verificationId: "1RXYDW7LMXVM",
+    verificationUrl: "https://www.dicoding.com/certificates/1RXYDW7LMXVM"
   }
 ];
 
